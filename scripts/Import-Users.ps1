@@ -1,19 +1,63 @@
 # Import employee records from the HR dataset
-$users = Import-Csv -Path "$PSScriptRoot/../data/users.csv"
+try {
+    $users = @(Import-Csv -Path "$PSScriptRoot/../data/users.csv" -ErrorAction Stop)
+}
+catch {
+    Write-Error "Failed to import CSV file: $($_.Exception.Message)"
+    exit 1
+}
+
+# Define allowed employee statuses
+$validStatuses = @("Active", "Inactive")
+# Define allowed departments
+$validDepartments = @("Finance", "Marketing", "HR", "IT")
+
+# Validate employee records
+$validatedUsers = @(foreach ($user in $users) {
+
+    # Validate employee status
+    if ($user.Status -notin $validStatuses) {
+        Write-Warning "Employee $($user.EmployeeID): Invalid status"
+        continue
+    }
+
+    # Validate department
+    if ($user.Department -notin $validDepartments) {
+        Write-Warning "Employee $($user.EmployeeID): Invalid department"
+        continue
+    }
+
+    # Validate first name
+    if ([string]::IsNullOrWhiteSpace($user.FirstName)) {
+        Write-Warning "Employee $($user.EmployeeID): Missing first name"
+        continue
+    }
+
+    # Validate last name
+    if ([string]::IsNullOrWhiteSpace($user.LastName)) {
+        Write-Warning "Employee $($user.EmployeeID): Missing last name"
+        continue
+    }
+
+    # Return valid employee
+    $user
+})
 
 # Filter active employees
-$activeUsers = @($users | Where-Object { $_.Status -eq "Active" })
+$activeUsers = @($validatedUsers | Where-Object {
+    $_.Status -eq "Active"
+})
 
-# Count active employees
-$totalActiveUsers = $activeUsers.Count
-
-# Generate email addresses and display employee information
+# Generate email addresses
 foreach ($user in $activeUsers) {
     $email = "$($user.FirstName).$($user.LastName)@example.com".ToLower()
 
     Write-Host "$($user.FirstName) $($user.LastName) | $email | $($user.Department)"
 }
 
-# Display total number of active employees
+# Display validation summary
 Write-Host ""
-Write-Host "Total active users: $totalActiveUsers"
+Write-Host "Total employees: $($users.Count)"
+Write-Host "Valid employees: $($validatedUsers.Count)"
+Write-Host "Invalid employees: $($users.Count - $validatedUsers.Count)"
+Write-Host "Active employees: $($activeUsers.Count)"
