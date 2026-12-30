@@ -1,2 +1,2 @@
 # identity-access-management-automation
-PowerShell-Tool, das Benutzerkonten eines fiktiven Unternehmens verarbeitet, Berechtigungen analysiert und automatisierte Berichte erstellt.
+PowerShell-based identity and access management automation for user provisioning, role-based access control and access auditing.

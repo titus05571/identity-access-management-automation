@@ -1,0 +1,6 @@
+EmployeeID,FirstName,LastName,Department,Role,Status
+1001,Max,Mustermann,IT,Administrator,Active
+1002,Anna,Schmidt,Finance,Analyst,Active
+1003,Leon,Weber,Marketing,Editor,Active
+1004,Sophie,Meyer,HR,Recruiter,Inactive
+1005,Paul,Fischer,IT,Developer,Active
