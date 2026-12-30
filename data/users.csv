@@ -4,3 +4,8 @@ EmployeeID,FirstName,LastName,Department,Role,Status
 1003,Leon,Weber,Marketing,Editor,Active
 1004,Sophie,Meyer,HR,Recruiter,Inactive
 1005,Paul,Fischer,IT,Developer,Active
+1006,,Mueller,IT,Developer,Active
+1007,Thomas,,Finance,Analyst,Active
+1008,Julia,Bauer,,Editor,Active
+1009,Daniel,Koch,IT,Developer,Unknown
+1001,Peter,Schulz,IT,Developer,Active
